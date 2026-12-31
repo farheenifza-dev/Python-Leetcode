@@ -1,0 +1,17 @@
+class Solution:
+    def maxVowels(self, s: str, k: int) -> int:
+        c=0
+        vowels='aeiou'
+        for i in s[:k]:
+            if i in vowels:
+                c+=1
+            max_arr=c
+
+        for i in range(k,len(s)):
+            if s[i-k] in vowels:
+                c-=1
+            if s[i] in vowels:
+                c+=1
+            if c>max_arr:
+                max_arr=c
+        return max_arr
